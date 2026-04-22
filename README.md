@@ -26,16 +26,6 @@ A password generator that adapts to different website requirements. Create stron
 4. Click copy button to save to clipboard
 5. Save your rules as a preset for future use
 
-## Project Structure
-password-generator/
-├── index.html # Main application
-├── css/
-│ └── style.css # Styling
-├── js/
-│ └── app.js # Password generation logic
-└── README.md # Documentation
-
-
 ## Technologies
 
 - HTML5
