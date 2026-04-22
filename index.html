@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassGen · Smart Password Generator</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-key"></i>
+                <span>PassGen</span>
+            </div>
+            <p class="tagline">Passwords that meet every website's rules</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+
+            <!-- Password Display -->
+            <div class="password-display">
+                <input type="text" id="passwordOutput" readonly placeholder="Your password will appear here">
+                <div class="display-actions">
+                    <button class="icon-btn" id="copyBtn" title="Copy to clipboard">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                    <button class="icon-btn" id="refreshBtn" title="Generate new">
+                        <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Password Strength Meter -->
+            <div class="strength-meter">
+                <div class="strength-bar">
+                    <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <span class="strength-label" id="strengthLabel">Weak</span>
+            </div>
+
+            <!-- Website Presets -->
+            <div class="section">
+                <h2><i class="fa-solid fa-globe"></i> Website Requirements</h2>
+                <div class="preset-grid" id="presetGrid">
+                    <!-- Populated by JavaScript -->
+                </div>
+                <button class="add-preset-btn" id="addPresetBtn">
+                    <i class="fa-solid fa-plus"></i> Save Current Rules
+                </button>
+            </div>
+
+            <!-- Custom Requirements -->
+            <div class="section">
+                <h2><i class="fa-solid fa-sliders"></i> Custom Rules</h2>
+
+                <!-- Length -->
+                <div class="control-group">
+                    <label>
+                        <span>Password Length</span>
+                        <span class="value-badge" id="lengthValue">16</span>
+                    </label>
+                    <input type="range" id="lengthSlider" min="4" max="64" value="16">
+                </div>
+
+                <!-- Character Types -->
+                <div class="checkbox-grid">
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="uppercase" checked>
+                        <span class="checkbox-label">
+                            <i class="fa-solid fa-a"></i> Uppercase (A-Z)
+                        </span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="lowercase" checked>
+                        <span class="checkbox-label">
+                            <i class="fa-solid fa-a"></i> Lowercase (a-z)
+                        </span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="numbers" checked>
+                        <span class="checkbox-label">
+                            <i class="fa-solid fa-1"></i> Numbers (0-9)
+                        </span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="symbols">
+                        <span class="checkbox-label">
+                            <i class="fa-solid fa-hashtag"></i> Symbols (!@#$%)
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Advanced Rules -->
+                <div class="advanced-rules">
+                    <h3>Advanced Requirements</h3>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="noRepeat">
+                        <span>No repeating characters</span>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="noSequential">
+                        <span>No sequential characters (abc, 123)</span>
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="requireAllTypes">
+                        <span>Require at least one of each selected type</span>
+                    </label>
+
+                    <div class="control-group">
+                        <label>
+                            <span>Minimum numbers required</span>
+                            <span class="value-badge" id="minNumbersValue">1</span>
+                        </label>
+                        <input type="range" id="minNumbers" min="0" max="10" value="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label>
+                            <span>Minimum symbols required</span>
+                            <span class="value-badge" id="minSymbolsValue">0</span>
+                        </label>
+                        <input type="range" id="minSymbols" min="0" max="10" value="0">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="avoidChars">Avoid these characters</label>
+                        <input type="text" id="avoidChars" placeholder="e.g., il1Lo0O">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="customSymbols">Custom symbols set</label>
+                        <input type="text" id="customSymbols" placeholder="Leave empty for default">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password History -->
+            <div class="section">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent</h2>
+                <div class="history-list" id="historyList">
+                    <!-- Populated by JavaScript -->
+                </div>
+                <button class="clear-btn" id="clearHistoryBtn">
+                    <i class="fa-solid fa-trash"></i> Clear History
+                </button>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Generated passwords are never stored or sent anywhere</p>
+        </footer>
+
+    </div>
+
+    <!-- Custom Preset Modal -->
+    <div class="modal hidden" id="presetModal">
+        <div class="modal-content">
+            <h3>Save Current Rules</h3>
+            <input type="text" id="presetName" placeholder="Website name (e.g., Netflix, Gmail)">
+            <div class="modal-actions">
+                <button class="btn secondary" id="cancelPreset">Cancel</button>
+                <button class="btn primary" id="savePreset">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast">
+        <i class="fa-solid fa-check"></i>
+        <span id="toastMessage">Copied to clipboard</span>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
